@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+<link href="https://fonts.googleapis.com/css?family=Comfortaa" rel="stylesheet">
+<style>
+/* ---------- BASE ---------- */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comfortaa', cursive;
+    font-size: 22px;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    color: #fff;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    padding: 8% 16%;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ---------- TEXT TYPING ---------- */
+.in-container {
+    display: inline-block;
+}
+
+.in-container .hey, .in-container .hap, .in-container .i, .in-container .so {
+    font-weight: 900;
+    border-right: 5px solid;
+    width: 0%;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.in-container .hey {
+    font-size: 30px;
+    letter-spacing: 1px;
+    animation: typing 2s steps(13) forwards, cursor .4s step-end infinite alternate;
+}
+
+.in-container .hap {
+    font-size: 110px;
+    letter-spacing: 3px;
+    margin: 60px 0;
+    background: linear-gradient(90deg, #ff9a9e, #fad0c4, #a18cd1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: typing 2s steps(14) forwards, gradientText 5s ease infinite alternate, cursor .4s step-end infinite alternate;
+    animation-delay: 2s;
+}
+
+.in-container .i {
+    font-size: 25px;
+    animation: typing 6s steps(63) forwards, cursor .4s step-end infinite alternate;
+    animation-delay: 4s;
+}
+
+.in-container .so {
+    font-size: 25px;
+    animation: typing 3s steps(30) forwards, cursor .4s step-end infinite alternate;
+    animation-delay: 10s;
+}
+
+@keyframes cursor { 50% { border-color: transparent; } }
+@keyframes typing { from { width: 0; } to { width: 100%; border-color: transparent; } }
+@keyframes gradientText { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+/* ---------- TRANSITIONS ---------- */
+.trans-p-c, .trans-l-p, .trans-p-la, .trans-c-l {
+    height: 200px;
+    width: 100%;
+}
+
+.trans-p-c { background-image: linear-gradient(to bottom, #E0BBE4, #FEC8D8); }
+.trans-l-p { background-image: linear-gradient(to bottom, #FFDFD3, #E0BBE4); }
+.trans-p-la { background-image: linear-gradient(to bottom, #E0BBE4, #FEC8D8); }
+.trans-c-l { background-image: linear-gradient(to bottom, #FEC8D8, #FFDFD3); }
+
+/* ---------- COTTON CONTAINER ---------- */
+.container-cotton {
+    background-color: #FEC8D8;
+    padding: 16% 16%;
+}
+
+.container-cotton p {
+    font-size: 25px;
+}
+
+.container-cotton font {
+    font-size: 120px;
+    margin-right: 10px;
+    font-weight: 900;
+    color: white;
+}
+
+/* ---------- LUM SECTION ---------- */
+.container-lum {
+    background-color: #FFDFD3;
+    padding: 16% 8%;
+    position: relative;
+}
+
+.bori {
+    height: 400px;
+    width: 400px;
+    margin-left: 70%;
+    animation: floatInfinite 4s ease-in-out infinite;
+}
+
+.love {
+    height: 150px;
+    width: 400px;
+    position: absolute;
+    left: 37%;
+    top: 40%;
+    transform: rotate(-20deg);
+    animation: floatInfinite 5s ease-in-out infinite;
+}
+
+.container-lum p {
+    font-size: 30px;
+}
+
+/* ---------- MAIN CONTAINER ---------- */
+.container {
+    padding: 16% 16%;
+}
+
+.container p {
+    font-size: 25px;
+}
+
+/* ---------- CAKE ---------- */
+.cake {
+    width: 300px;
+    animation: bounce 2s infinite, glow 2s infinite alternate;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 20px #fff; }
+    100% { box-shadow: 0 0 40px #ff9a9e; }
+}
+
+/* ---------- FLY-UP ANIMATIONS ---------- */
+.fly-up {
+    opacity: 0;
+    transform: translateY(80px);
+    animation: flyUp 1.3s ease forwards;
+}
+
+@keyframes flyUp {
+    0% { opacity: 0; transform: translateY(80px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.6s; }
+.delay-3 { animation-delay: 0.9s; }
+
+/* ---------- FLOATING ELEMENTS ---------- */
+@keyframes floatInfinite {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* ---------- SECTION SCROLL APPEAR ---------- */
+section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+    .in-container .hap { font-size: 70px; }
+    .bori { width: 260px; height: 260px; margin-left: 0; }
+    .love { width: 220px; height: 80px; left: 20%; top: 55%; }
+    .container-lum { padding: 20% 5%; }
+}
+
+@media (max-width: 600px) {
+    .hero { padding: 20% 8%; }
+    .in-container .hap { font-size: 45px; letter-spacing: 1px; }
+    .in-container .hey { font-size: 22px; }
+    .in-container .i, .in-container .so { font-size: 18px; }
+    .bori { width: 220px; height: 220px; }
+    .love { width: 150px; height: 50px; left: 25%; top: 60%; }
+    .container { padding: 20%; }
+    .cake { width: 90%; margin-left: 5%; }
+}
+
+@media (max-width: 400px) {
+    .in-container .hap { font-size: 32px; }
+    .bori { width: 180px; height: 180px; margin-left: 10%; }
+    .love { left: 15%; }
+    .container-cotton p, .container p { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+<section id="one">
+    <div class="hero">
+        <div class="in-container">
+            <p class="hey">Hey Miss. Ankita</p>
+        </div>
+        <div class="in-container">
+            <p class="hap">HAPPY BIRTHDAY</p>
+        </div>
+        <div class="in-container">
+            <p class="i">I didn't know what to gift you because I don't have much money.</p>
+        </div>
+        <div class="in-container">
+            <p class="so">So... I made you this website.</p>
+        </div>
+    </div>
+</section>
+
+<div class="trans-p-c"></div>
+
+<section id="three">
+    <div class="container-lum">
+       <img src="./Screenshot 2025-12-05 173337-Picsart-AiImageEnhancer.png" alt="" class="bori fly-up delay-1"/>
+       <img src="./vecteezy_black-heart-line-png-file_20945974_746.png" alt="" class="love fly-up delay-2"/>
+       <img src="https://png.pngtree.com/png-clipart/20250102/original/pngtree-colorful-happy-birthday-hat-and-balloons-png-image_19692697.png" width="400px" height="400px" class="fly-up delay-3"/>
+    </div>
+</section>
+
+<div class="trans-l-p"></div>
+
+<section id="four">
+    <div class="container">
+        <p>I select a song for you.<br><br>play it please...</p>
+        <div>
+            <iframe width="400" height="250" src="https://www.youtube.com/embed/MNhKgf0yU0Q" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p>Ronik</p>
+    </div>
+</section>
+
+<div class="trans-p-la"></div>
+
+<section id="five">
+    <div class="container-cotton">
+        <p class="birthday-wishes">
+            Hey Miss Ankita,<br><br>
+            Happy Birthday! 🎉 I hope your day is filled with good vibes, tasty cake, and all the little things that make you smile. Thanks for being awesome and for putting up with my random jokes. Let’s grab a coffee or something soon—your turn to pick the spot!<br><br>
+            Enjoy your special day, and here’s to another year of great memories.<br><br>
+            Cheers,<br>Ronik
+        </p>
+    </div>
+    <div class="container-cotton">
+        <p>I make the best cake you will ever find, just for you!<br>Go, shorty<br>It's your birthday<br></p>
+        <img src="./Untitled.png" alt="" class="cake"/>
+    </div>
+</section>
+
+<script>
+/* ---------- Section Fade-in on Scroll ---------- */
+const sections = document.querySelectorAll("section");
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add("visible");
+    });
+}, { threshold: 0.2 });
+sections.forEach(section => observer.observe(section));
+
+/* ---------- Countdown Function ---------- */
+function dates() {
+    var x = new Date("Dec 5 2021 15:30:00");
+    var y = new Date();
+    let seconds = Math.abs(x - y)/1000;
+
+    var day = seconds / (24 * 3600);
+
+    hh = seconds % (24 * 3600);
+    var hour = hh / 3600;
+  
+    hh %= 3600;
+    var minutes = hh / 60 ;
+  
+    hh %= 60;
+    var rseconds = hh;
+
+    if(document.getElementById('days')){
+        document.getElementById('days').innerHTML = parseInt(day);
+        document.getElementById('hours').innerHTML = parseInt(hour);
+        document.getElementById('minutes').innerHTML = parseInt(minutes);
+        document.getElementById('seconds').innerHTML = parseInt(rseconds);
+    }
+}
+
+setInterval(dates, 1000);
+
+/* ---------- Card Selection Function (optional) ---------- */
+function cardSelected(selectedCard) {
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        if (card === selectedCard) {
+            card.classList.remove('fade-out');
+            card.classList.add('show');
+        } else {
+            card.classList.add('fade-out'); 
+            card.classList.remove('show');
+        }
+    });
+}
+</script>
+</body>
+</html>
